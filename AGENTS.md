@@ -25,5 +25,5 @@ Build app UI in `src/`. Keep `.openai/hosting.json`, `worker/index.js`, `scripts
 
 ## Yayın
 
-- The site is published from the public repo `erencinr/d3hub` to GitHub Pages at d3hub.com. A push to `main` builds `dist/client` with `.github/workflows/pages.yml`. `public/CNAME` holds the domain.
+- The site is published from the public repo `erencinr/d3hub` to GitHub Pages at d3hub.com.tr (registered at Natro, DNS ns1/ns2.natrohost.com). A push to `main` builds `dist/client` with `.github/workflows/pages.yml`. `public/CNAME` holds the domain.
 - `brand/` and `.qa/` are local drafts and stay out of the repo. `public/brand/` is the site's logo files and must stay in it.
