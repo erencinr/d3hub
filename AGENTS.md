@@ -41,3 +41,6 @@ Build app UI in `src/`. Keep `.openai/hosting.json`, `worker/index.js`, `scripts
 - Keep the campus in gentle motion. Water should flow continuously from under the bridge down the waterfall. The island should barely bob and the clouds should drift slowly. Birds should glide gently with subtle, staggered wingbeats. Keep all motion pausable.
 - Use “Öğretmenler için eğitim platformu” above the main heading “Bugün öğren, yarın sınıfta uygula.” in place of “Öğretmen Kampüsü”.
 - Keep the wind turbine rotating steadily and the red clock tower flag waving gently in sync with the shared pause control.
+- Give the campus a lived-in feel with small walking teachers on the paths and bridge, moving at different speeds with short stops.
+- Use Türkiye time for the tower clock and automatic day/night lighting. Keep mouse-driven depth subtle and respect paused and reduced motion settings.
+- Keep the original outdoor campus tour and topic panel. The separate academy room and intermediate map were declined.

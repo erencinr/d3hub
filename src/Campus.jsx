@@ -9,6 +9,8 @@ import { Plus } from "@phosphor-icons/react/Plus";
 import { X } from "@phosphor-icons/react/X";
 import { River } from "./River";
 import { Wind } from "./Wind";
+import { Walkers } from "./Walkers";
+import { LightPicker, SkyLight, Tower, useDaylight } from "./Daylight";
 import { courses } from "./courses";
 
 const places = [
@@ -27,6 +29,15 @@ export function Campus({place, visit, select, blocked}) {
   const tour = useRef(null);
   const origin = useRef(null);
   const current = places[place];
+  const light = useDaylight();
+  function depth(event) {
+    if (event.pointerType !== "mouse" || paused || blocked || current) return;
+    const el = event.currentTarget;
+    const rect = el.getBoundingClientRect();
+    const reset = event.type === "pointerleave";
+    el.style.setProperty("--dx", reset ? 0 : 2*(event.clientX-rect.left)/rect.width-1);
+    el.style.setProperty("--dy", reset ? 0 : 2*(event.clientY-rect.top)/rect.height-1);
+  }
   const step = delta => visit((place + delta + places.length) % places.length);
 
   useEffect(() => {
@@ -59,8 +70,10 @@ export function Campus({place, visit, select, blocked}) {
   }
 
   return (
-    <section className="campus" aria-label="Kampüs haritası" data-tour={!!current} data-paused={paused || blocked}>
+    <section className="campus" aria-label="Kampüs haritası" data-tour={!!current} data-paused={paused || blocked}
+      style={light.style} data-dark={light.dark} onPointerMove={depth} onPointerLeave={depth}>
       <img className="sky" alt="" src={base + "campus/sky.webp"}/>
+      <SkyLight/>
       <img className="balloon" alt="" src={base + "campus/balloon.webp"}/>
       <svg className="birds" aria-hidden="true" viewBox="0 0 170 88" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round">
         <path d="M4 64Q15 60 22 71Q26 58 37 55"/>
@@ -83,6 +96,8 @@ export function Campus({place, visit, select, blocked}) {
             <img className="model" alt="Bulutların üzerinde yüzen öğretmen eğitim kampüsü" src={base + "campus/island.webp"} draggable="false" fetchPriority="high"/>
             <River paused={paused || blocked}/>
             <Wind/>
+            <Tower time={light.time}/>
+            <Walkers paused={paused || blocked}/>
             {places.map((item,index) => (
               <button className="pin" key={item.name} style={{left:item.x+"%", top:item.y+"%"}}
                 aria-label={item.name} disabled={!!current} onClick={event=>{ if (!event.detail || !swiped.current) enter(index,event.currentTarget); }}>
@@ -93,6 +108,7 @@ export function Campus({place, visit, select, blocked}) {
           </div>
         </div>
       </div>
+      {!current && <LightPicker light={light}/>}
       <button className="motion" aria-label={paused ? "Hareketi başlat" : "Hareketi duraklat"} onClick={()=>setPaused(!paused)}>
         {paused ? <Play weight="fill"/> : <Pause weight="fill"/>}
       </button>

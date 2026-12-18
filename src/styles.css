@@ -223,8 +223,8 @@ button { color: inherit; font: inherit; background: none; border: none; cursor: 
 .course:hover {color:var(--blue)}
 @keyframes drift {to {transform:translate(12%, -14%) rotate(5deg)}}
 @keyframes clouds {
-  from {transform:translate(-1.7%,-.3%) scale(1.04)}
-  to {transform:translate(1.7%,.3%) scale(1.04)}
+  from {transform:translate(-1.7%,-.3%) scale(1.075)}
+  to {transform:translate(1.7%,.3%) scale(1.075)}
 }
 @keyframes float {
   from {transform:translate(-.13%,-.8%)}
@@ -304,3 +304,11 @@ button { color: inherit; font: inherit; background: none; border: none; cursor: 
   75% { d:path("M0 0 C18 5 37 10 56 -2 L56 29 C37 41 18 36 0 31Z"); }
 }
 .campus[data-paused=true] :is(.rotor,.flag) { animation-play-state:paused; }
+.walkers {
+  position:absolute;
+  left:0;
+  top:40.586%;
+  width:100%;
+  height:auto;
+  pointer-events:none;
+}

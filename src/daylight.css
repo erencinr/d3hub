@@ -1,0 +1,91 @@
+.tint,.stars,.moon,.lighting {
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  pointer-events:none;
+}
+.tint,.stars,.moon { z-index:-1; }
+.tint {
+  background:linear-gradient(#0d1144,#364aa4 56%,#9c87c7 84%,#5667ad);
+  mix-blend-mode:multiply;
+  opacity:var(--night);
+}
+.campus::before,.campus::after {
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:-2;
+  pointer-events:none;
+}
+.campus::before {
+  background:linear-gradient(#d5b5fb99,#ffcbc1d6 53%,#ffe9b447);
+  opacity:var(--dawn);
+}
+.campus::after {
+  background:linear-gradient(#a989dfbb,#ff9886cc 46%,#ffd28dc7 65%,#ffad9e55);
+  opacity:var(--dusk);
+}
+.campus .sky {z-index:-3}
+.moon {
+  inset:18% 11% auto auto;
+  width:min(4vw,6vh);
+  height:auto;
+  aspect-ratio:1;
+  border-radius:50%;
+  background:linear-gradient(125deg,#fff,#ffedbe);
+  box-shadow:0 0 16px #ffefac70,0 0 65px 15px #b6c4ff50;
+}
+.stars,.moon,.lamplight {opacity:var(--night)}
+.lamplight {mix-blend-mode:screen}
+.campus :is(.model,.wind,.walkers,.balloon) {
+  filter:brightness(calc(1 - .39 * var(--night))) saturate(calc(1 - .24 * var(--night))) sepia(calc(.23 * var(--dusk)));
+}
+.campus .river {filter:brightness(calc(1 - .16 * var(--night))) hue-rotate(calc(30deg * var(--night)))}
+.campus[data-dark=true] :is(.campus-title,.birds),
+.landing:has(.campus[data-dark=true]) .catalog-link { color:white; text-shadow:0 2px 10px #10174655; }
+.landing:has(.campus[data-dark=true]) .brand img {filter:brightness(0) invert(1)}
+.landing:has(.campus[data-dark=true]) :is(.menu-toggle,.explore):not(:hover) {color:var(--ink);background:white}
+.daylight {
+  position:absolute;
+  bottom:var(--foot);
+  right:var(--edge);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  height:44px;
+  gap:8px;
+  padding:0 15px;
+  background:#ffffffd9;
+  border-radius:24px;
+  font-size:16px;
+  font-weight:650;
+  font-variant-numeric:tabular-nums;
+}
+.daylight svg {font-size:20px}
+.daylight select {position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.daylight:focus-within {outline:3px solid #ff9a18;outline-offset:4px}
+.daylight:hover {background:white}
+@media (max-width:650px) {
+  .daylight {bottom:calc(var(--foot) + 5px);width:44px;padding:0}
+  .daylight span {display:none}
+}
+@media (max-width:360px) {
+  .daylight {width:38px;height:38px;bottom:calc(var(--foot) + 8px)}
+  .campus .explore {padding-inline:1em}
+}
+@media (max-aspect-ratio:3/4) {
+  .moon {inset:33% 26% auto auto;width:min(6vw,3.5svh)}
+}
+@media (prefers-reduced-motion:no-preference) {
+  .tint,.stars,.moon,.lamplight,.campus::before,.campus::after {transition:opacity .55s}
+  .model,.river,.wind,.walkers {transition:filter .55s}
+  .campus :is(.sky,.balloon,.birds,.float) {transition:translate .65s ease-out, opacity .45s, filter .55s}
+  .sky {--depth:1.35vw}
+  .balloon {--depth:-1.6vw}
+  .birds {--depth:-.9vw}
+  .float {--depth:-.55vw}
+  .campus[data-tour=false][data-paused=false] :is(.sky,.balloon,.birds,.float) {
+    translate:calc(var(--dx,0)*var(--depth)) calc(var(--dy,0)*var(--depth)*.6);
+  }
+}
