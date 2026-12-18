@@ -1,0 +1,79 @@
+body:has(dialog[open]) { overflow: hidden; }
+dialog {
+  border: none;
+  color: inherit;
+  width: min(680px, 94vw);
+  max-width: none;
+  max-height: 90svh;
+  padding: 0;
+  border-radius: 28px;
+  overscroll-behavior: contain;
+}
+dialog::backdrop { background: rgb(14 13 36 / .36); }
+.panel { padding: 20px clamp(20px, 4vw, 40px) 38px; }
+.panel-top, .panel button, .topic-label { display: flex; align-items: center; }
+.panel-top { margin-bottom: 12px; }
+.panel button {
+  gap: .6em;
+  min-height: 44px;
+  font-weight: 700;
+  letter-spacing: -.025em;
+  font-size: 16px;
+}
+.panel .close {
+  margin: 0 -10px 0 auto;
+  justify-content: center;
+  width: 44px;
+  border-radius: 50%;
+  font-size: 21px;
+}
+.close:hover { background: #f3f3f5; }
+.back:hover { color: var(--blue); }
+.panel h2 {
+  outline: none;
+  font-weight: 740;
+  font-size: clamp(32px, 5vw, 46px);
+  letter-spacing: -.04em;
+  line-height: 1.04;
+}
+.summary {
+  margin: 12px 0 24px;
+  color: #53525c;
+  line-height: 1.45;
+  font-size: 17px;
+}
+.catalog { display: grid; grid-template-columns: 1fr 1fr; column-gap: 24px; }
+.catalog button {
+  padding: 16px 4px;
+  border-top: 1px solid var(--line);
+  text-align: left;
+}
+.catalog button:is(:hover, :focus-visible) { color: var(--blue); }
+.catalog svg, .topic-label svg {
+  font-size: 27px;
+  flex-shrink: 0;
+}
+.catalog svg:last-child { margin-left: auto; font-size: 17px; }
+.topic-label { gap: .65em; font-weight: 700; margin-bottom: 16px; }
+.panel ol { padding: 0; list-style-position: inside; margin: 0 0 24px; }
+.panel li {
+  padding-block: 14px;
+  border-top: 1px solid var(--line);
+  font-size: 17px;
+  line-height: 1.5;
+}
+.panel li::marker { color: var(--blue); font-weight: 800; }
+.panel .copy {
+  border-radius: 15px;
+  background: #0a0a0c;
+  color: white;
+  padding: 15px 22px;
+}
+.copy:hover { background: var(--blue); }
+.copy + p { margin-top: 12px; }
+@media (max-width: 620px) {
+  .panel { padding-block: 10px 22px; }
+  .catalog { grid-template-columns: 1fr; }
+  .catalog button { padding-block: 12px; }
+  .summary, .panel li { font-size: 16px; }
+}
