@@ -25,7 +25,7 @@ Build app UI in `src/`. Keep `.openai/hosting.json`, `worker/index.js`, `scripts
 
 ## Yayın
 
-- d3hub.com.tr is served from Natro hosting (IP 94.73.147.77). Deploy by running `npx vite build`, zipping the contents of `dist/client` and extracting them into the hosting root through Natro's file manager. Asset paths are relative (`base: "./"`).
-- The repo `erencinr/d3hub` still deploys to GitHub Pages at https://www.erencinar.com/d3hub/ on every push to `main`, without a custom domain.
-- On 2026-12-18 the .tr registry still delegated d3hub.com.tr to the unresolvable ns1/ns2.egitimdeteknoloji.com. The nameservers were resubmitted as ns1/ns2.natrohost.com in Natro, which must propagate before the domain works.
+- d3hub.com.tr is served by GitHub Pages from the public repo `erencinr/d3hub`, which gives it free HTTPS. A push to `main` builds `dist/client` with `.github/workflows/pages.yml`. `public/CNAME` holds the domain. Asset paths are relative (`base: "./"`).
+- The domain is registered at Natro, with DNS on ns1/ns2.natrohost.com and Natro's paid Pro DNS (renews 2027-12-16). The apex has four A records (185.199.108-111.153) and `www` is a CNAME to the apex. The MX, autodiscover, DKIM, DMARC and SPF records belong to Natro mail and must stay.
+- Natro hosting (94.73.147.77) also holds a copy of the site, uploaded on 2026-12-18. Its free SSL could not be activated without buying a certificate, which is why the domain points to GitHub.
 - `brand/` and `.qa/` are local drafts and stay out of the repo. `public/brand/` is the site's logo files and must stay in it.
