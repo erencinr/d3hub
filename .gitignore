@@ -4,3 +4,4 @@ dist/
 .claude/
 /brand/
 /.qa/
+*.zip

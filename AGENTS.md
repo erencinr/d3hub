@@ -25,5 +25,7 @@ Build app UI in `src/`. Keep `.openai/hosting.json`, `worker/index.js`, `scripts
 
 ## Yayın
 
-- The site is published from the public repo `erencinr/d3hub` to GitHub Pages at d3hub.com.tr (registered at Natro, DNS ns1/ns2.natrohost.com). A push to `main` builds `dist/client` with `.github/workflows/pages.yml`. `public/CNAME` holds the domain. Until the .tr registry delegates d3hub.com.tr to natrohost, the custom domain is removed and the site is served at https://www.erencinar.com/d3hub/; restore `public/CNAME` and the Pages cname afterwards. Asset paths are relative (`base: "./"`) so both addresses work.
+- d3hub.com.tr is served from Natro hosting (IP 94.73.147.77). Deploy by running `npx vite build`, zipping the contents of `dist/client` and extracting them into the hosting root through Natro's file manager. Asset paths are relative (`base: "./"`).
+- The repo `erencinr/d3hub` still deploys to GitHub Pages at https://www.erencinar.com/d3hub/ on every push to `main`, without a custom domain.
+- On 2026-12-18 the .tr registry still delegated d3hub.com.tr to the unresolvable ns1/ns2.egitimdeteknoloji.com. The nameservers were resubmitted as ns1/ns2.natrohost.com in Natro, which must propagate before the domain works.
 - `brand/` and `.qa/` are local drafts and stay out of the repo. `public/brand/` is the site's logo files and must stay in it.
