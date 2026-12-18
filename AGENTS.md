@@ -22,3 +22,8 @@ Build app UI in `src/`. Keep `.openai/hosting.json`, `worker/index.js`, `scripts
 - E (Ayraç) and F (Mavi) share the folded cube, lower bookmark cut and navy lettering. E uses turquoise, red and orange. F uses blues. Keep the options selectable in `.qa/kup.html?form` while the user compares them.
 - G (Palet) preserves the Ayraç geometry and uses the six swatches and navy background from the conference poster. The sampled colors are in `brand/tasarim.md`.
 - The user selected the original line drawing in `brand/originals/d3-cizgi-taslak.png`. For H, keep its heavier outline and original gaps. The user wants only the cube in dark blue, with a subtle gradient based on the d3hub navy background (#010834). Keep the wordmark solid navy. The current files are in `brand/d3hub-koyu-mavi`. The previous light blue files remain in `brand/d3hub-mavi`.
+
+## Yayın
+
+- The site is published from the public repo `erencinr/d3hub` to GitHub Pages at d3hub.com. A push to `main` builds `dist/client` with `.github/workflows/pages.yml`. `public/CNAME` holds the domain.
+- `brand/` and `.qa/` are local drafts and stay out of the repo. `public/brand/` is the site's logo files and must stay in it.
