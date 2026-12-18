@@ -188,3 +188,24 @@ h1 {
 @media (prefers-reduced-motion: reduce) {
   .explore, .explore svg, .toggle-icon { transition: none; }
 }
+
+.face img.brand-word { width: 74%; height: auto; }
+
+/* EDK renkleri */
+:root { background: #0c2567; color: #fff; --line: transparent; }
+body { background: #0c2567; }
+.brand img { filter: brightness(0) invert(1); }
+.tile { color: #fff; }
+.tile[data-topic="brand"] .face { background: #fff; }
+.tile[data-topic="brand"] .toggle-icon { color: #0c2567; }
+.tile:nth-child(1) .face { background: #22c3ee; }
+.tile:nth-child(2) .face { background: #3d7bff; }
+.tile:nth-child(3) .face { background: #8b4dff; }
+.tile:nth-child(4) .face { background: #ec3a8c; }
+.tile:nth-child(6) .face { background: #f5a13d; }
+.tile:nth-child(7) .face { background: #ffd400; color: #0b1233; }
+.tile:nth-child(8) .face { background: #19b36b; }
+.tile:nth-child(9) .face { background: #2f6bff; }
+.explore { background: #fff; border-color: #fff; color: #0c2567; }
+.explore:is(:hover,:focus-visible) { background: #ffd400; border-color: #ffd400; color: #0b1233; }
+dialog { background: #fff; color: #0a0a0c; }

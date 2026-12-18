@@ -67,7 +67,7 @@ function CubeGrid({ onSelect, dialogOpen }) {
               const Icon = course?.icons[face];
               return (
                 <span className="face" key={face}>
-                  {Icon ? <Icon weight="light" /> : <img src={`${import.meta.env.BASE_URL}brand/d3-cube.svg`} alt="" />}
+                  {Icon ? <Icon weight="light" /> : <img src={`${import.meta.env.BASE_URL}brand/d3hub-wordmark.svg`} alt="" className="brand-word" />}
                 </span>
               );
             })}
@@ -85,7 +85,7 @@ export function App() {
     <>
       <div className="landing">
         <header className="brand">
-          <img src={`${import.meta.env.BASE_URL}brand/d3hub.svg`} alt="d3hub" width="2930" height="804" />
+          <img src={`${import.meta.env.BASE_URL}brand/d3hub-wordmark.svg`} alt="d3hub" width="2043" height="560" />
         </header>
         <main className="hero">
           <div className="intro">

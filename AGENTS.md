@@ -23,6 +23,8 @@ Build app UI in `src/`. Keep `.openai/hosting.json`, `worker/index.js`, `scripts
 - G (Palet) preserves the Ayraç geometry and uses the six swatches and navy background from the conference poster. The sampled colors are in `brand/tasarim.md`.
 - The user selected the original line drawing in `brand/originals/d3-cizgi-taslak.png`. For H, keep its heavier outline and original gaps. The user wants only the cube in dark blue, with a subtle gradient based on the d3hub navy background (#010834). Keep the wordmark solid navy. The current files are in `brand/d3hub-koyu-mavi`. The previous light blue files remain in `brand/d3hub-mavi`.
 
+- Current live look (2026-12-18, the "EDK renkleri" version first made directly on egitimdedegisim.com/d3hub): navy #0c2567 background, white text, white explore button with a yellow #ffd400 hover, and a distinct bright color on each tile (cyan, blue, purple, pink, orange, yellow, green, blue). The header and the center tile use only the d3hub wordmark (`d3hub-wordmark.svg`) with no cube; the header copy is turned white with a CSS filter and the center tile is white. This replaces the earlier restrained/white palette and the cube symbol in the header and center tile. The favicon still uses the cube.
+
 ## Yayın
 
 - d3hub.com.tr is served by GitHub Pages from the public repo `erencinr/d3hub`, which gives it free HTTPS. A push to `main` builds `dist/client` with `.github/workflows/pages.yml`. `public/CNAME` holds the domain. Asset paths are relative (`base: "./"`).
