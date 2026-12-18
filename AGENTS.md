@@ -10,6 +10,7 @@ Build app UI in `src/`. Keep `.openai/hosting.json`, `worker/index.js`, `scripts
 
 ## d3hub
 
+- d3hub provides teacher training. The homepage should speak to individual teachers, principals and school owners. TeacherX is a business reference only.
 - The brand is lowercase d3hub. The Turkish landing page introduces training for teachers.
 - The supplied image guides the layout. Keep the centered brand, large left headline and call to action, and a cube grid on the right. Use a distinct palette and education, teaching and technology icons.
 - Keep exactly three rows and three columns even on phones. The squares should turn like cubes.
@@ -28,6 +29,15 @@ Build app UI in `src/`. Keep `.openai/hosting.json`, `worker/index.js`, `scripts
 ## Yayın
 
 - d3hub.com.tr is served by GitHub Pages from the public repo `erencinr/d3hub`, which gives it free HTTPS. A push to `main` builds `dist/client` with `.github/workflows/pages.yml`. `public/CNAME` holds the domain. Asset paths are relative (`base: "./"`).
-- The domain is registered at Natro, with DNS on ns1/ns2.natrohost.com and Natro's paid Pro DNS (renews 2027-12-16). The apex has four A records (185.199.108-111.153) and `www` is a CNAME to the apex. The MX, autodiscover, DKIM, DMARC and SPF records belong to Natro mail and must stay.
+- The domain is registered at Natro, with DNS on ns1/ns2.natrohost.com and Natro's paid Pro DNS (renews 2027-12-16). The apex has four A records (185.199.108-111.153) and `www` is a CNAME to `erencinr.github.io` so the GitHub certificate covers it. Natro's "Güncelle" button deletes a record instead of updating it: delete and re-add with "Ekle". The MX, autodiscover, DKIM, DMARC and SPF records belong to Natro mail and must stay.
 - Natro hosting (94.73.147.77) also holds a copy of the site, uploaded on 2026-12-18. Its free SSL could not be activated without buying a certificate, which is why the domain points to GitHub.
 - `brand/` and `.qa/` are local drafts and stay out of the repo. `public/brand/` is the site's logo files and must stay in it.
+
+## Açılış için tasarım geri bildirimi
+
+- The user declined the teacher portrait with the yellow disc and school doodles. Use Awwwards as the visual reference for the next direction, with distinctive typography and interaction. TeacherX is a business reference only.
+- The user rejected the pastel 3D pattern cube layout as AI-looking. Avoid generic AI aesthetics, synthetic portraits, and decorative 3D motifs. Aim for a distinctive, human editorial voice.
+- The new reference is a floating island in the sky. Turn it into a campus where teachers take courses, with cleaner light and more vivid colors than the reference. Keep the buildings functional as entrances to training topics.
+- Keep the campus in gentle motion. Water should flow continuously from under the bridge down the waterfall. The island should barely bob and the clouds should drift slowly. Birds should glide gently with subtle, staggered wingbeats. Keep all motion pausable.
+- Use “Öğretmenler için eğitim platformu” above the main heading “Bugün öğren, yarın sınıfta uygula.” in place of “Öğretmen Kampüsü”.
+- Keep the wind turbine rotating steadily and the red clock tower flag waving gently in sync with the shared pause control.

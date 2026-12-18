@@ -6,7 +6,7 @@ dialog {
   max-width: none;
   max-height: 90svh;
   padding: 0;
-  border-radius: 28px;
+  border-radius: 24px;
   overscroll-behavior: contain;
 }
 dialog::backdrop { background: rgb(14 13 36 / .36); }
@@ -64,7 +64,7 @@ dialog::backdrop { background: rgb(14 13 36 / .36); }
 }
 .panel li::marker { color: var(--blue); font-weight: 800; }
 .panel .copy {
-  border-radius: 15px;
+  border-radius: 26px;
   background: #0a0a0c;
   color: white;
   padding: 15px 22px;
@@ -77,3 +77,8 @@ dialog::backdrop { background: rgb(14 13 36 / .36); }
   .catalog button { padding-block: 12px; }
   .summary, .panel li { font-size: 16px; }
 }
+dialog { background: var(--paper); color: var(--ink); }
+.paths { grid-template-columns: 1fr; }
+.guide .actions { margin-top: 22px; }
+.panel .copy { background: var(--ink); }
+.panel .copy:hover { background: var(--blue); }
